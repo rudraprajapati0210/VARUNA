@@ -1,0 +1,90 @@
+{
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "default": "ok",
+      "enum": [
+        "ok",
+        "unavailable",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "data_mode": {
+      "enum": [
+        "live",
+        "forecast",
+        "demo",
+        "historical",
+        "simulated"
+      ],
+      "title": "Data Mode",
+      "type": "string"
+    },
+    "source": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Source",
+      "type": "array"
+    },
+    "issued_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issued At"
+    },
+    "valid_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid At"
+    },
+    "units": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Units",
+      "type": "object"
+    },
+    "data": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Data",
+      "type": "object"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "data_mode"
+  ],
+  "title": "Envelope",
+  "type": "object"
+}

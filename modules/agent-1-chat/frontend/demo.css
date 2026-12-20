@@ -1,0 +1,49 @@
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(400px, 1fr);
+  height: 100dvh;
+  background: #082334;
+}
+.demo aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 5%;
+  color: #ace2d4;
+  background: radial-gradient(ellipse at 50% 44%, #134553, #071e2e 72%);
+  font: 12px monospace;
+  letter-spacing: 0.12em;
+}
+.demo aside svg {
+  min-height: 0;
+  width: 100%;
+  flex: 1;
+}
+.brand {
+  font:
+    600 18px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.18em;
+}
+.brand small {
+  float: right;
+  font: 12px monospace;
+}
+.readout p {
+  font:
+    normal 32px Georgia,
+    serif;
+  color: #fff;
+  margin: 10px 0;
+  letter-spacing: -0.02em;
+  text-transform: capitalize;
+}
+@media (max-width: 820px) {
+  .demo {
+    display: block;
+  }
+  .demo aside {
+    display: none;
+  }
+}

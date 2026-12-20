@@ -1,0 +1,1304 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VARUNA chat",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v1/chat": {
+      "post": {
+        "summary": "Chat",
+        "operationId": "chat_api_v1_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Chat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/stream": {
+      "post": {
+        "summary": "Stream",
+        "operationId": "stream_api_v1_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Chat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/health": {
+      "get": {
+        "summary": "Ready",
+        "operationId": "ready_api_v1_chat_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/providers": {
+      "get": {
+        "summary": "Providers",
+        "operationId": "providers_api_v1_chat_providers_get",
+        "parameters": [
+          {
+            "name": "probe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Probe"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/ingest": {
+      "post": {
+        "summary": "Load",
+        "operationId": "load_api_v1_knowledge_ingest_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Document"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/search": {
+      "get": {
+        "summary": "Find",
+        "operationId": "find_api_v1_knowledge_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Conversation Id"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "commands": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/fly_to"
+                },
+                {
+                  "$ref": "#/components/schemas/set_layer"
+                },
+                {
+                  "$ref": "#/components/schemas/set_time"
+                },
+                {
+                  "$ref": "#/components/schemas/play_timeline"
+                },
+                {
+                  "$ref": "#/components/schemas/pause_timeline"
+                },
+                {
+                  "$ref": "#/components/schemas/highlight_region"
+                },
+                {
+                  "$ref": "#/components/schemas/add_markers"
+                },
+                {
+                  "$ref": "#/components/schemas/clear_markers"
+                },
+                {
+                  "$ref": "#/components/schemas/compare_views"
+                },
+                {
+                  "$ref": "#/components/schemas/reset_view"
+                },
+                {
+                  "$ref": "#/components/schemas/show_weather_simulation"
+                },
+                {
+                  "$ref": "#/components/schemas/clear_weather_simulation"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "action",
+                "mapping": {
+                  "add_markers": "#/components/schemas/add_markers",
+                  "clear_markers": "#/components/schemas/clear_markers",
+                  "clear_weather_simulation": "#/components/schemas/clear_weather_simulation",
+                  "compare_views": "#/components/schemas/compare_views",
+                  "fly_to": "#/components/schemas/fly_to",
+                  "highlight_region": "#/components/schemas/highlight_region",
+                  "pause_timeline": "#/components/schemas/pause_timeline",
+                  "play_timeline": "#/components/schemas/play_timeline",
+                  "reset_view": "#/components/schemas/reset_view",
+                  "set_layer": "#/components/schemas/set_layer",
+                  "set_time": "#/components/schemas/set_time",
+                  "show_weather_simulation": "#/components/schemas/show_weather_simulation"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Commands"
+          },
+          "citations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "cards": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "followups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Followups"
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conversation_id",
+          "provider",
+          "text",
+          "language",
+          "commands",
+          "citations",
+          "cards",
+          "followups",
+          "tools"
+        ],
+        "title": "Answer"
+      },
+      "Chat": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "fast",
+              "groq",
+              "gemini",
+              "ollama",
+              "nim"
+            ],
+            "title": "Provider",
+            "default": "auto"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 1600,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Message"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "hi",
+              "gu"
+            ],
+            "title": "Language",
+            "default": "en"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "globe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Globe"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "demo": {
+            "type": "boolean",
+            "title": "Demo",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "Chat"
+      },
+      "Compare": {
+        "properties": {
+          "left": {
+            "type": "string",
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "title": "Left",
+            "default": "rainfall"
+          },
+          "right": {
+            "type": "string",
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "title": "Right",
+            "default": "corrected_rainfall"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Compare"
+      },
+      "Document": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Source"
+          },
+          "published": {
+            "type": "string",
+            "format": "date",
+            "title": "Published"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "txt",
+              "md",
+              "html",
+              "json"
+            ],
+            "title": "Format"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 1500000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "source",
+          "published",
+          "format",
+          "content"
+        ],
+        "title": "Document"
+      },
+      "Fly": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "altitude_m": {
+            "type": "integer",
+            "maximum": 30000000.0,
+            "minimum": 100.0,
+            "title": "Altitude M",
+            "default": 500000
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Fly"
+      },
+      "Globe": {
+        "properties": {
+          "selected_location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selected_region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Region"
+          },
+          "active_layers": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "rainfall",
+                "rainfall_probability",
+                "corrected_rainfall",
+                "wind",
+                "temperature",
+                "humidity",
+                "pressure",
+                "clouds",
+                "monsoon_regime",
+                "forecast_uncertainty",
+                "asset_exposure",
+                "scenario"
+              ]
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Active Layers"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Globe"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Layers": {
+        "properties": {
+          "layer": {
+            "type": "string",
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "title": "Layer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "layer"
+        ],
+        "title": "Layers"
+      },
+      "Location": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 70,
+            "minLength": 1,
+            "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude",
+          "name"
+        ],
+        "title": "Location"
+      },
+      "Markers": {
+        "properties": {
+          "markers": {
+            "items": {
+              "$ref": "#/components/schemas/Location"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Markers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "markers"
+        ],
+        "title": "Markers"
+      },
+      "Region": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "maxLength": 70,
+            "minLength": 1,
+            "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+            "title": "Region"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "region"
+        ],
+        "title": "Region"
+      },
+      "Strict": {
+        "properties": {},
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Strict"
+      },
+      "Time": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "Time"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WeatherSimulation": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 70,
+            "minLength": 1,
+            "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+            "title": "Name"
+          },
+          "effects": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "cyclone",
+                "rain",
+                "wind",
+                "snow",
+                "thunderstorm",
+                "hail",
+                "fog"
+              ]
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Effects"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude",
+          "name",
+          "effects"
+        ],
+        "title": "WeatherSimulation"
+      },
+      "add_markers": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "add_markers",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Markers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "add_markers"
+      },
+      "clear_markers": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "clear_markers",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "clear_markers"
+      },
+      "clear_weather_simulation": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "clear_weather_simulation",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "clear_weather_simulation"
+      },
+      "compare_views": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "compare_views",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Compare"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "compare_views"
+      },
+      "fly_to": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "fly_to",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Fly"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "fly_to"
+      },
+      "highlight_region": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "highlight_region",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Region"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "highlight_region"
+      },
+      "pause_timeline": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "pause_timeline",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "pause_timeline"
+      },
+      "play_timeline": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "play_timeline",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "play_timeline"
+      },
+      "reset_view": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "reset_view",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "reset_view"
+      },
+      "set_layer": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "set_layer",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Layers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "set_layer"
+      },
+      "set_time": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "set_time",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Time"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "set_time"
+      },
+      "show_weather_simulation": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Version"
+          },
+          "type": {
+            "type": "string",
+            "const": "globe.command",
+            "title": "Type"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "action": {
+            "type": "string",
+            "const": "show_weather_simulation",
+            "title": "Action"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/WeatherSimulation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "request_id",
+          "action",
+          "payload"
+        ],
+        "title": "show_weather_simulation"
+      }
+    }
+  }
+}

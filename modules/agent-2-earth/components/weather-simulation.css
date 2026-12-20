@@ -1,0 +1,9 @@
+.weather-sim-card{position:absolute;z-index:3;right:22px;bottom:32px;display:grid;gap:4px;min-width:190px;padding:12px 14px;border:1px solid #577773;border-radius:10px;background:#10252ff0;color:#f4fbfc;box-shadow:0 6px 20px #0007}
+.weather-sim-card small{color:#a3e4d0;font-size:11px}
+.weather-sim-card strong{font-size:18px}
+.weather-sim-card span{font-size:13px}
+.weather-sim-card div{display:flex;gap:6px;margin-top:4px}
+.de-hosted .weather-sim-card{right:auto;left:50%;transform:translateX(-50%);top:174px;bottom:auto}
+.de-hosted .weather-sim-card strong{font-size:16px}
+@media(max-width:760px){.weather-sim-card{right:10px;bottom:220px;padding:8px;min-width:150px}.de-hosted .weather-sim-card{top:185px;left:10px;transform:none}}
+

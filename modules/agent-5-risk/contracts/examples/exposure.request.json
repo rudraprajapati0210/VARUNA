@@ -1,0 +1,8 @@
+{
+ "portfolio_id": "demo-gujarat-cotton",
+ "threshold_mm": 64.5,
+ "prob_cutoff": 0.5,
+ "model": "corrected",
+ "compare_raw_corrected": true,
+ "anonymize": false
+}

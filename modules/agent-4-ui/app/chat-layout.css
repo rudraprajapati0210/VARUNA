@@ -1,0 +1,14 @@
+.rail[data-chat-open="true"] { width: min(580px, calc(100vw - 375px)); }
+.rail[data-chat-open="true"] > :not(.integrated-chat):not(.chat-launch) { display: none; }
+.rail[data-chat-open="true"] .integrated-chat {
+  flex: 0 1 auto;
+  height: min(76dvh, 780px);
+  min-height: 0;
+  max-height: 100%;
+}
+.integrated-chat > .btn { align-self: flex-end; }
+.integrated-chat .varuna { min-height: 0; }
+@media (max-width: 719px) {
+  .rail[data-chat-open="true"] { width: auto; max-height: 78dvh; }
+  .rail[data-chat-open="true"] .integrated-chat { height: 75dvh; }
+}

@@ -1,0 +1,13 @@
+/* VARUNA tokens. Weather-scale colors are data colors: never reuse them for UI chrome. */
+:root{--font-ui:"Instrument Sans",system-ui,sans-serif;--font-num:"Instrument Sans",ui-sans-serif;
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;--r-sm:6px;--r-md:10px;--r-pill:999px;
+--dur-fast:120ms;--dur-base:220ms;--dur-slow:480ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
+--wx-rain-0:#cfe8f3;--wx-rain-1:#6fb6d9;--wx-rain-2:#2f7fbf;--wx-rain-3:#3b3f9e;--wx-rain-4:#7a2a8c;
+--wx-temp-cold:#3b6ea8;--wx-temp-mid:#e8e0b8;--wx-temp-hot:#c2542d}
+:root,[data-theme=dark]{--bg:#07131a;--surface:#0e2029;--surface-2:#143040;--text:#eef2ee;--muted:#9bb0b5;--border:#25424f;
+--accent:#5fd6c4;--accent-ink:#04201b;--warn:#f0b04a;--danger:#ef5b4c;--ok:#6fd08c;--focus:#ffd166;--chart-1:#5fd6c4;--chart-2:#f0b04a;--chart-3:#8fb7ff;--shadow:0 8px 30px rgb(0 0 0/.45)}
+[data-theme=light]{--bg:#f3f6f4;--surface:#fff;--surface-2:#e6eeec;--text:#0c1d22;--muted:#51666b;--border:#c3d3d1;
+--accent:#0a7f70;--accent-ink:#fff;--warn:#9a5b00;--danger:#b3261e;--ok:#1d7a3c;--focus:#5b3ff0;--chart-1:#0a7f70;--chart-2:#9a5b00;--chart-3:#2f5fc4;--shadow:0 6px 20px rgb(10 30 30/.15)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}

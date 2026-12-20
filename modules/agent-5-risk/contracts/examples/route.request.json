@@ -1,0 +1,39 @@
+{
+ "route": {
+  "type": "Feature",
+  "properties": {
+   "name": "Fictional Rajkot-Ahmedabad-Surat freight corridor (illustrative)"
+  },
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     70.8,
+     22.3
+    ],
+    [
+     71.65,
+     22.72
+    ],
+    [
+     72.57,
+     23.02
+    ],
+    [
+     72.95,
+     22.56
+    ],
+    [
+     72.83,
+     21.17
+    ]
+   ]
+  }
+ },
+ "duration_hours": 6,
+ "departure_hours": [
+  0,
+  24,
+  48
+ ]
+}

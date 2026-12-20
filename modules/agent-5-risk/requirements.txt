@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+pandas>=2.1
+numpy>=1.26
+shapely>=2.0
+pyproj>=3.6
+geopandas>=0.14   # optional: only needed if you swap in boundary polygons; core engine does not import it
+python-multipart>=0.0.9
+pytest>=8
+httpx>=0.27

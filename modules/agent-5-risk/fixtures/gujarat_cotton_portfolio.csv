@@ -1,0 +1,15 @@
+asset_id,asset_name,asset_type,latitude,longitude,asset_value,currency,vulnerability,operational_importance,insured,sum_insured,deductible,constraints
+CTN-001,Fictional Cotton Yard Rajkot North,cotton_storage_yard,22.34,70.78,42000000,INR,high,5,yes,30000000,1500000,open-air stacks; tarpaulin crew needed
+CTN-002,Fictional Cotton Yard Surendranagar,cotton_storage_yard,22.72,71.66,36000000,INR,high,4,yes,25000000,1500000,partially covered shed
+CTN-003,Fictional Cotton Yard Amreli,cotton_storage_yard,21.61,71.2,28000000,INR,very_high,4,no,,,low-lying plot; unpaved access
+FRM-001,Fictional Farm Junagadh,agricultural_farm,21.53,70.47,9000000,INR,high,2,no,,,
+FRM-002,Fictional Farm Anand,agricultural_farm,22.55,72.95,7500000,INR,medium,2,no,,,
+WH-001,Fictional Warehouse Ahmedabad,warehouse,23.03,72.6,65000000,INR,medium,4,yes,50000000,2000000,raised plinth
+WH-002,Fictional Warehouse Vadodara,warehouse,22.3,73.2,52000000,INR,low,3,yes,40000000,2000000,
+MFG-001,Fictional Textile Mill Surat,manufacturing_facility,21.19,72.84,120000000,INR,medium,5,yes,90000000,5000000,continuous operation
+MFG-002,Fictional Ginning Unit Rajkot,manufacturing_facility,22.28,70.82,48000000,INR,high,4,no,,,
+LOG-001,Fictional Logistics Hub Jamnagar,logistics_hub,22.47,70.06,38000000,INR,medium,3,no,,,
+LOG-002,Fictional Logistics Hub Bhavnagar,logistics_hub,21.77,72.14,33000000,INR,medium,3,no,,,
+COM-001,Fictional Commercial Building Gandhinagar,commercial_building,23.22,72.65,80000000,INR,low,2,yes,60000000,2500000,
+COM-002,Fictional Commercial Building Morbi,commercial_building,22.82,70.84,45000000,INR,medium,2,no,,,
+FRM-003,Fictional Farm Kutch,agricultural_farm,23.25,69.66,6000000,INR,medium,1,no,,,

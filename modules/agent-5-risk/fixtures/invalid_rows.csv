@@ -1,0 +1,5 @@
+asset_id,asset_name,asset_type,latitude,longitude,asset_value
+A1,ok,warehouse,22.3,70.8,100
+A1,dup,warehouse,22.3,70.8,100
+A2,badlat,warehouse,99,70.8,100
+A3,negval,warehouse,22.3,70.8,-5

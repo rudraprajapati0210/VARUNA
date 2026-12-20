@@ -1,0 +1,22 @@
+{
+ "portfolio_id": "demo-gujarat-cotton",
+ "contract": {
+  "trigger_mm": 100,
+  "window_hours": 48,
+  "region": {
+   "type": "districts",
+   "districts": [
+    "Rajkot",
+    "Surendranagar"
+   ]
+  },
+  "payout_amount": 1000000,
+  "max_payout": 1000000,
+  "aggregation": "mean",
+  "min_stations": 1,
+  "conditions": [
+   "Illustrative only"
+  ]
+ },
+ "observations": []
+}

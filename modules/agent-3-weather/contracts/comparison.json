@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "data_mode": "demo",
+  "source": [
+    "NOAA GFS",
+    "NOAA PERSIANN-CDR v01r01"
+  ],
+  "issued_at": "2024-08-26T00:00:00Z",
+  "valid_at": "2024-08-27T00:00:00Z",
+  "units": {
+    "temp": "C",
+    "rain": "mm",
+    "period_h": "hours",
+    "pressure": "hPa",
+    "wind": "m/s",
+    "direction": "degrees",
+    "humidity": "%",
+    "clouds": "%",
+    "pop": "fraction",
+    "visibility": "m",
+    "raw": "mm",
+    "corrected": "mm",
+    "observed": "mm",
+    "lead_h": "hours"
+  },
+  "data": {
+    "lat": 23.25,
+    "lon": 72.5,
+    "raw": 295.3125,
+    "observed": 45.423569,
+    "issued_at": "2024-08-26T00:00:00.000Z",
+    "valid_at": "2024-08-27T00:00:00.000Z",
+    "lead_h": 24,
+    "source": "GFS",
+    "region_mean": 56.703283,
+    "wet_fraction": 0.979798,
+    "regime": "widespread|wet regional forecast|heavy or above",
+    "mean_bias": 295.05292,
+    "global_ml": 38.619343,
+    "regime_ml": 39.675302,
+    "corrected": 39.675302,
+    "selected_mm": 295.05292,
+    "analog_group": "widespread/[64.5, inf)",
+    "analog_count": 27,
+    "analog_residual_mm": -55.544974,
+    "regime_ablation_delta_mm": 1.055959,
+    "lower": 36.757125,
+    "upper": 42.593479,
+    "p_heavy": null,
+    "forecast_id": "rf1-16ddd2ed7d87/2024-08-26/23.25/72.5",
+    "model_version": "rf1-16ddd2ed7d87",
+    "resolution": "0.25 degree, sampled every 0.5 degree",
+    "period_h": 24,
+    "regime_evidence": {
+      "labels": [
+        "widespread",
+        "wet regional forecast",
+        "heavy or above"
+      ],
+      "region": "Gujarat bounding grid including adjacent waters",
+      "method": "GFS daily forecast footprint v1",
+      "wet_fraction": 0.979798,
+      "mean_mm": 56.703283,
+      "confidence": null,
+      "explanation": "Coverage counts sampled points with at least 2.5 mm in 24 hours. These labels describe forecast patterns only."
+    },
+    "delta": -255.637198,
+    "raw_error": 249.888931,
+    "corrected_error": -5.7482669999999985,
+    "uncertainty": {
+      "method": "validation absolute residual q90, experimental",
+      "coverage": 0.33214497920380276,
+      "lower": 36.757125,
+      "upper": 42.593479,
+      "p_heavy": null,
+      "threshold_mm": 64.5
+    },
+    "evidence": {
+      "training_residual_mm": -0.2595795504793091,
+      "global_importance": {
+        "raw": 0.6771464974109787,
+        "lat": 0.0443481592189854,
+        "lon": 0.03208009092961255,
+        "region_mean": 0.20169412453180705,
+        "wet_fraction": 0.044196178504628786,
+        "widespread": 0.0005349494039875499
+      },
+      "association_only": true
+    },
+    "quality": [
+      "Satellite estimate",
+      "Retrospective only",
+      "Cycle time, publication unknown"
+    ]
+  },
+  "warnings": [
+    "Retrospective only. Observed field is a satellite estimate. Regime RF missed all heavy events. Interval undercovers."
+  ]
+}

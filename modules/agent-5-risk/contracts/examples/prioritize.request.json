@@ -1,0 +1,11 @@
+{
+ "portfolio_id": "demo-gujarat-cotton",
+ "crews": 1,
+ "weights": {
+  "probability": 0.35,
+  "value": 0.2,
+  "vulnerability": 0.2,
+  "urgency": 0.1,
+  "importance": 0.15
+ }
+}

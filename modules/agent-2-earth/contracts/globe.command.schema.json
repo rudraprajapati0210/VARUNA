@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VARUNA Cesium globe command",
+  "type": "object",
+  "required": [
+    "version",
+    "type",
+    "request_id",
+    "action",
+    "payload"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "type": {
+      "const": "globe.command"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "action": {
+      "enum": [
+        "fly_to",
+        "set_layer",
+        "set_time",
+        "add_markers",
+        "clear_markers",
+        "play_timeline",
+        "pause_timeline",
+        "reset_view",
+        "highlight_region",
+        "compare_views",
+        "show_weather_simulation",
+        "clear_weather_simulation"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "const": "show_weather_simulation" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": ["name", "latitude", "longitude", "effects"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 70 },
+              "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+              "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+              "effects": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": { "enum": ["cyclone", "rain", "wind", "snow", "thunderstorm", "hail", "fog"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "fly_to"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "properties": {
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "altitude_m": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 30000000
+              },
+              "zoom": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 30000000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "set_layer"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "layer"
+            ],
+            "properties": {
+              "layer": {
+                "enum": [
+                  "rainfall",
+                  "corrected_rainfall",
+                  "rainfall_probability",
+                  "heavy_rainfall_probability",
+                  "temperature",
+                  "humidity",
+                  "pressure",
+                  "wind",
+                  "clouds",
+                  "monsoon_regime",
+                  "forecast_uncertainty",
+                  "official_warnings",
+                  "asset_exposure",
+                  "scenario",
+                  "observed"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "set_time"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "anyOf": [
+              {
+                "required": [
+                  "day"
+                ]
+              },
+              {
+                "required": [
+                  "timestamp"
+                ]
+              }
+            ],
+            "properties": {
+              "day": {
+                "type": "string",
+                "format": "date"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "add_markers"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "markers"
+            ],
+            "properties": {
+              "markers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 200,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "latitude",
+                    "longitude"
+                  ],
+                  "properties": {
+                    "longitude": {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    "latitude": {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "clear_markers"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "play_timeline"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "pause_timeline"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "reset_view"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "highlight_region"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "region": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "country_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "compare_views"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "difference",
+                  "swipe"
+                ]
+              },
+              "left": {
+                "enum": [
+                  "rainfall",
+                  "corrected_rainfall",
+                  "rainfall_probability",
+                  "heavy_rainfall_probability",
+                  "temperature",
+                  "humidity",
+                  "pressure",
+                  "wind",
+                  "clouds",
+                  "monsoon_regime",
+                  "forecast_uncertainty",
+                  "official_warnings",
+                  "asset_exposure",
+                  "scenario",
+                  "observed"
+                ]
+              },
+              "right": {
+                "enum": [
+                  "rainfall",
+                  "corrected_rainfall",
+                  "rainfall_probability",
+                  "heavy_rainfall_probability",
+                  "temperature",
+                  "humidity",
+                  "pressure",
+                  "wind",
+                  "clouds",
+                  "monsoon_regime",
+                  "forecast_uncertainty",
+                  "official_warnings",
+                  "asset_exposure",
+                  "scenario",
+                  "observed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

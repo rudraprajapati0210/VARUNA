@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+.next/
+node_modules/
+__pycache__/
+*.sqlite*
+VARUNA-FINAL.zip
+hop-count/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+*.joblib
+modules/agent-2-earth/varuna-earth.html
+modules/agent-4-ui/package-lock.json
+

@@ -1,0 +1,744 @@
+{
+  "$defs": {
+    "Compare": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "default": "rainfall",
+          "enum": [
+            "rainfall",
+            "rainfall_probability",
+            "corrected_rainfall",
+            "wind",
+            "temperature",
+            "humidity",
+            "pressure",
+            "clouds",
+            "monsoon_regime",
+            "forecast_uncertainty",
+            "asset_exposure",
+            "scenario"
+          ],
+          "title": "Left",
+          "type": "string"
+        },
+        "right": {
+          "default": "corrected_rainfall",
+          "enum": [
+            "rainfall",
+            "rainfall_probability",
+            "corrected_rainfall",
+            "wind",
+            "temperature",
+            "humidity",
+            "pressure",
+            "clouds",
+            "monsoon_regime",
+            "forecast_uncertainty",
+            "asset_exposure",
+            "scenario"
+          ],
+          "title": "Right",
+          "type": "string"
+        }
+      },
+      "title": "Compare",
+      "type": "object"
+    },
+    "Fly": {
+      "additionalProperties": false,
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "altitude_m": {
+          "default": 500000,
+          "maximum": 30000000,
+          "minimum": 100,
+          "title": "Altitude M",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "title": "Fly",
+      "type": "object"
+    },
+    "Layers": {
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "enum": [
+            "rainfall",
+            "rainfall_probability",
+            "corrected_rainfall",
+            "wind",
+            "temperature",
+            "humidity",
+            "pressure",
+            "clouds",
+            "monsoon_regime",
+            "forecast_uncertainty",
+            "asset_exposure",
+            "scenario"
+          ],
+          "title": "Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "layer"
+      ],
+      "title": "Layers",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "name": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude",
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Markers": {
+      "additionalProperties": false,
+      "properties": {
+        "markers": {
+          "items": {
+            "$ref": "#/$defs/Location"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Markers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "markers"
+      ],
+      "title": "Markers",
+      "type": "object"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+          "title": "Region",
+          "type": "string"
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "Strict": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Strict",
+      "type": "object"
+    },
+    "Time": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        }
+      },
+      "required": [
+        "day"
+      ],
+      "title": "Time",
+      "type": "object"
+    },
+    "WeatherSimulation": {
+      "additionalProperties": false,
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "name": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "effects": {
+          "items": {
+            "enum": [
+              "cyclone",
+              "rain",
+              "wind",
+              "snow",
+              "thunderstorm",
+              "hail",
+              "fog"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude",
+        "name",
+        "effects"
+      ],
+      "title": "WeatherSimulation",
+      "type": "object"
+    },
+    "add_markers": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "add_markers",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Markers"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "add_markers",
+      "type": "object"
+    },
+    "clear_markers": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "clear_markers",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Strict"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "clear_markers",
+      "type": "object"
+    },
+    "clear_weather_simulation": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "clear_weather_simulation",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Strict"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "clear_weather_simulation",
+      "type": "object"
+    },
+    "compare_views": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "compare_views",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Compare"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "compare_views",
+      "type": "object"
+    },
+    "fly_to": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "fly_to",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Fly"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "fly_to",
+      "type": "object"
+    },
+    "highlight_region": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "highlight_region",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Region"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "highlight_region",
+      "type": "object"
+    },
+    "pause_timeline": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "pause_timeline",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Strict"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "pause_timeline",
+      "type": "object"
+    },
+    "play_timeline": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "play_timeline",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Strict"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "play_timeline",
+      "type": "object"
+    },
+    "reset_view": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "reset_view",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Strict"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "reset_view",
+      "type": "object"
+    },
+    "set_layer": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "set_layer",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Layers"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "set_layer",
+      "type": "object"
+    },
+    "set_time": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "set_time",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "set_time",
+      "type": "object"
+    },
+    "show_weather_simulation": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "type": {
+          "const": "globe.command",
+          "title": "Type",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "show_weather_simulation",
+          "title": "Action",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/WeatherSimulation"
+        }
+      },
+      "required": [
+        "version",
+        "type",
+        "request_id",
+        "action",
+        "payload"
+      ],
+      "title": "show_weather_simulation",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "add_markers": "#/$defs/add_markers",
+      "clear_markers": "#/$defs/clear_markers",
+      "clear_weather_simulation": "#/$defs/clear_weather_simulation",
+      "compare_views": "#/$defs/compare_views",
+      "fly_to": "#/$defs/fly_to",
+      "highlight_region": "#/$defs/highlight_region",
+      "pause_timeline": "#/$defs/pause_timeline",
+      "play_timeline": "#/$defs/play_timeline",
+      "reset_view": "#/$defs/reset_view",
+      "set_layer": "#/$defs/set_layer",
+      "set_time": "#/$defs/set_time",
+      "show_weather_simulation": "#/$defs/show_weather_simulation"
+    },
+    "propertyName": "action"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/fly_to"
+    },
+    {
+      "$ref": "#/$defs/set_layer"
+    },
+    {
+      "$ref": "#/$defs/set_time"
+    },
+    {
+      "$ref": "#/$defs/play_timeline"
+    },
+    {
+      "$ref": "#/$defs/pause_timeline"
+    },
+    {
+      "$ref": "#/$defs/highlight_region"
+    },
+    {
+      "$ref": "#/$defs/add_markers"
+    },
+    {
+      "$ref": "#/$defs/clear_markers"
+    },
+    {
+      "$ref": "#/$defs/compare_views"
+    },
+    {
+      "$ref": "#/$defs/reset_view"
+    },
+    {
+      "$ref": "#/$defs/show_weather_simulation"
+    },
+    {
+      "$ref": "#/$defs/clear_weather_simulation"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "name": "varuna-earth",
+  "protocol_version": "1.0",
+  "file": "varuna-earth.html",
+  "global": "window.VARUNA_EARTH",
+  "readiness": {
+    "promise": "VARUNA_EARTH.ready",
+    "dom_event": "varuna:ready",
+    "post_message": {"type": "globe.ready"},
+    "ping": {"send": {"type": "globe.ping", "request_id": "optional"}, "reply": {"type": "globe.pong", "ready": "boolean"}},
+    "failure_event": "varuna:error"
+  },
+  "methods": {
+    "flyTo": "flyTo(latitude, longitude, {zoom?: 0.1-1.7, duration_ms?: 0-10000})",
+    "selectCountry": "selectCountry(code)  // ISO3 (IND), ISO2 (IN, best effort) or English name",
+    "setLayer": "setLayer(layer, {visible?: boolean, opacity?: 0-1})  // weather layer id, base style, or display toggle",
+    "setTime": "setTime(isoString|epochMs)  // Sun/Moon/day-night simulation time only",
+    "resetView": "resetView()",
+    "addMarker": "addMarker({id?, latitude, longitude, label?, color?, properties?})",
+    "clearMarkers": "clearMarkers()",
+    "getState": "getState()",
+    "dispatch": "dispatch(command) -> Promise<response>",
+    "setWeatherData": "setWeatherData({layers:{<layer_id>: LayerData}} | {layer, ...LayerData})",
+    "registerLayer": "registerLayer(id, fn(ctx, helpers) | {draw, label?, units?, source?, timestamp?, legend?})",
+    "removeLayer": "removeLayer(id)",
+    "compareForecasts": "compareForecasts(rawLayerData, correctedLayerData, {mode?: raw|corrected|difference, raw_layer?, corrected_layer?})",
+    "setComparisonMode": "setComparisonMode('raw'|'corrected'|'difference')",
+    "registerCommandHandler": "registerCommandHandler(action, fn(payload, {request_id, builtin}) | null)",
+    "getSelection": "getSelection()",
+    "configure": "configure({trustedOrigins: [exact origins]})",
+    "goIndia": "goIndia()",
+    "goAhmedabad": "goAhmedabad()"
+  },
+  "method_errors": "Direct methods throw VarunaError with .code; dispatch() converts them to responses.",
+  "command": {
+    "envelope": {"version": "1.0", "type": "globe.command", "request_id": "string 1-128 chars (required)", "action": "see actions", "payload": "object"},
+    "actions": {
+      "fly_to": {"latitude": "-90..90", "longitude": "-180..180", "zoom": "optional 0.1-1.7", "duration_ms": "optional 0-10000"},
+      "select_country": {"country_code": "ISO3 | ISO2 | name"},
+      "set_layer": {"layer": "string", "visible": "optional boolean", "opacity": "optional 0-1"},
+      "set_time": {"timestamp": "ISO-8601 string or epoch ms, 1900-2200"},
+      "highlight_region": {"country_codes": "string[1-60]", "color": "optional hex/rgb(a)", "replace": "optional boolean (default true)", "clear": "optional boolean", "region_type": "only 'country' built in; others return unavailable until a handler is registered"},
+      "add_markers": {"markers": "1-200 of {id?, latitude, longitude, label?, color?, properties?}"},
+      "clear_markers": {"ids": "optional string[]"},
+      "reset_view": {},
+      "play_timeline": {"speed": "optional; one of 1, 3600, 21600, 86400 (simulated seconds per real second)"},
+      "pause_timeline": {},
+      "compare_views": {"mode": "raw|corrected|difference", "raw": "optional LayerData", "corrected": "optional LayerData", "options": "optional"}
+    },
+    "example": {"version": "1.0", "type": "globe.command", "request_id": "request-001", "action": "fly_to", "payload": {"latitude": 23.0225, "longitude": 72.5714}}
+  },
+  "response": {
+    "success": {"version": "1.0", "type": "globe.response", "request_id": "echoed", "action": "fly_to", "ok": true, "status": "ok", "result": {}},
+    "error": {"version": "1.0", "type": "globe.response", "request_id": "echoed or null if invalid", "action": "string|null", "ok": false, "status": "error|unavailable", "error": {"code": "string", "message": "string", "details": "optional"}},
+    "error_codes": ["invalid_command", "unsupported_version", "unsupported_action", "invalid_payload", "not_ready", "not_found", "unknown_layer", "layer_unavailable", "unavailable", "internal_error"],
+    "dom_event": "varuna:response"
+  },
+  "selection_event": {
+    "dom_event": "varuna:selection (dispatched on document, bubbles)",
+    "post_message_type": "globe.selection",
+    "detail": {
+      "version": "1.0", "type": "globe.selection", "label": "string|null",
+      "geometry": "GeoJSON Point | Polygon | MultiPolygon, [lon, lat] order; null when selection cleared",
+      "bbox": "[west, south, east, north] for countries",
+      "properties": {"kind": "country|point|marker|none", "country_code": "country only", "source": "user|command|api|shortcut", "within_country": "points only, when resolvable"},
+      "request_id": "present when caused by a command",
+      "timestamp": "ISO-8601"
+    },
+    "notes": "Country geometry comes from the app's simplified country polygons. No district or state boundaries exist."
+  },
+  "weather": {
+    "layers": ["rainfall", "corrected_rainfall", "rainfall_probability", "temperature", "humidity", "pressure", "wind", "clouds", "monsoon_regime", "forecast_uncertainty", "official_warnings", "asset_exposure", "scenario"],
+    "internal_layer": "forecast_difference (created by compareForecasts)",
+    "initial_status": "unavailable until data or a handler is supplied",
+    "LayerData": {
+      "required": ["source", "timestamp (ISO-8601)", "exactly one of grid | features", "units (required for grid)"],
+      "optional": ["label", "opacity 0-1", "visible (default true)", "legend"],
+      "grid": {
+        "bounds": {"west": "-180..180", "east": "> west, up to 360 span", "south": "-90..90", "north": "> south"},
+        "rows": "int 1-4096", "cols": "int 1-4096", "rows_x_cols_max": 2000000,
+        "values": "row-major array length rows*cols; null/NaN = no data",
+        "u_v": "optional instead of values (wind): speed = hypot(u, v)",
+        "row_order": "north_to_south (default) | south_to_north",
+        "nodata": "optional number",
+        "assumptions": "equirectangular lat/lon, cell-centred over bounds"
+      },
+      "features": "GeoJSON FeatureCollection of Point/Polygon/MultiPolygon, max 5000 features; properties may include color, value, radius_deg",
+      "legend": {"min": "number", "max": "number", "stops": "[{value, color}] up to 32", "items": "[{label, color}] categorical", "label": "string"}
+    },
+    "validation": "All-or-nothing: if any layer in a call is invalid, none is applied."
+  },
+  "layer_registration": {
+    "call": "registerLayer(id, handler)",
+    "id_pattern": "^[a-z][a-z0-9_]{1,40}$",
+    "handler": "function(ctx, helpers) or {draw(ctx, helpers), label?, units?, source?, timestamp?, legend?, visible?}",
+    "helpers": ["ctx (equirectangular overlay canvas)", "width", "height", "opacity", "lonToX", "latToY", "project(lon, lat)", "layer"],
+    "status": "available once registered; removeLayer returns a built-in layer to unavailable"
+  },
+  "post_message": {
+    "inbound": {"types": ["globe.command", "globe.ping"], "accepted_when": "event.source === window.parent AND event.origin is in the trusted list"},
+    "outbound": ["globe.ready", "globe.pong", "globe.response", "globe.selection"],
+    "target_origin": "each configured trusted origin; never '*'",
+    "trusted_origin_config": ["window.VARUNA_CONFIG.trustedOrigins", "?trusted_origin=https://app.example (repeatable)", "VARUNA_EARTH.configure({trustedOrigins})"],
+    "default": "no trusted origins: messages ignored and nothing posted"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "varuna-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "lucide-react": "latest",
+    "react-markdown": "latest",
+    "d3-geo": "latest",
+    "world-atlas": "latest",
+    "topojson-client": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/d3-geo": "latest",
+    "@types/topojson-client": "latest",
+    "vite": "latest",
+    "vitest": "latest",
+    "jsdom": "latest",
+    "@testing-library/react": "latest",
+    "prettier": "latest"
+  }
+}

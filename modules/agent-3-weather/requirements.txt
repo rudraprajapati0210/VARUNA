@@ -1,0 +1,16 @@
+fastapi>=0.115
+pydantic>=2.10
+httpx>=0.27,<1
+uvicorn
+numpy
+pandas
+xarray
+scipy
+h5netcdf
+h5py
+scikit-learn
+pyarrow
+matplotlib
+eccodes
+pytest
+ruff

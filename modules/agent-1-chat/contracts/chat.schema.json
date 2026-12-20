@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "Globe": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "selected_region": {
+          "anyOf": [
+            {
+              "maxLength": 70,
+              "minLength": 1,
+              "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Region"
+        },
+        "active_layers": {
+          "items": {
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Active Layers",
+          "type": "array"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time"
+        }
+      },
+      "title": "Globe",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "name": {
+          "maxLength": 70,
+          "minLength": 1,
+          "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude",
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "default": "auto",
+      "enum": [
+        "auto",
+        "fast",
+        "groq",
+        "gemini",
+        "ollama",
+        "nim"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "message": {
+      "maxLength": 1600,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Message",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "hi",
+        "gu"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "conversation_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conversation Id"
+    },
+    "globe": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Globe"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "demo": {
+      "default": false,
+      "title": "Demo",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "message"
+  ],
+  "title": "Chat",
+  "type": "object"
+}

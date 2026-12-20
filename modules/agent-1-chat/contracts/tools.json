@@ -1,0 +1,1030 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_weather",
+      "description": "get weather",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_rainfall_forecast",
+      "description": "get rainfall forecast",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_corrected_forecast",
+      "description": "get corrected forecast",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_monsoon_regime",
+      "description": "get monsoon regime",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_official_alerts",
+      "description": "get official alerts",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_historical_weather",
+      "description": "get historical weather",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "compare_forecasts",
+      "description": "compare forecasts",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_forecast_uncertainty",
+      "description": "get forecast uncertainty",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate_asset_exposure",
+      "description": "calculate asset exposure",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "simulate_weather_scenario",
+      "description": "simulate weather scenario",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "percent": {
+            "maximum": 300,
+            "minimum": -100,
+            "type": "number"
+          }
+        },
+        "required": [
+          "percent"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "show_weather_simulation",
+      "description": "show weather simulation",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effects": {
+            "items": {
+              "enum": [
+                "cyclone",
+                "rain",
+                "wind",
+                "snow",
+                "thunderstorm",
+                "hail",
+                "fog"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "effects"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "clear_weather_simulation",
+      "description": "clear weather simulation",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "analyze_selected_region",
+      "description": "analyze selected region",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "horizon_days": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "analyze_route_exposure",
+      "description": "analyze route exposure",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "points": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "latitude": {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                "longitude": {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "latitude",
+                "longitude"
+              ],
+              "type": "object"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "points"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_knowledge_base",
+      "description": "search knowledge base",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "zoom_to_location",
+      "description": "zoom to location",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "set_globe_layer",
+      "description": "set globe layer",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "layer": {
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "layer"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "set_timeline",
+      "description": "set timeline",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "set_time",
+              "play_timeline",
+              "pause_timeline"
+            ],
+            "type": "string"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "highlight_region",
+      "description": "highlight region",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "region": {
+            "maxLength": 70,
+            "minLength": 1,
+            "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "region"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "compare_globe_views",
+      "description": "compare globe views",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "left": {
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "type": "string"
+          },
+          "right": {
+            "enum": [
+              "rainfall",
+              "rainfall_probability",
+              "corrected_rainfall",
+              "wind",
+              "temperature",
+              "humidity",
+              "pressure",
+              "clouds",
+              "monsoon_regime",
+              "forecast_uncertainty",
+              "asset_exposure",
+              "scenario"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "reset_globe",
+      "description": "reset globe",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_markers",
+      "description": "add markers",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "markers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "latitude": {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                "longitude": {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                "name": {
+                  "maxLength": 70,
+                  "minLength": 1,
+                  "pattern": "^[\\w\\s.,'\\-\\u0900-\\u0aff]+$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "latitude",
+                "longitude",
+                "name"
+              ],
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "markers"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "clear_markers",
+      "description": "clear markers",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+]

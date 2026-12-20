@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "status": "error",
+  "data_mode": "demo",
+  "source": [],
+  "issued_at": null,
+  "valid_at": null,
+  "units": {
+    "temp": "C",
+    "rain": "mm",
+    "period_h": "hours",
+    "pressure": "hPa",
+    "wind": "m/s",
+    "direction": "degrees",
+    "humidity": "%",
+    "clouds": "%",
+    "pop": "fraction",
+    "visibility": "m",
+    "raw": "mm",
+    "corrected": "mm",
+    "observed": "mm",
+    "lead_h": "hours"
+  },
+  "data": {},
+  "warnings": [
+    "Invalid parameters"
+  ]
+}
